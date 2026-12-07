@@ -3667,12 +3667,41 @@ function setupStaticListeners() {
     _zoomReset = true; updatePlot();
   });
 
-  document.getElementById('date-start').addEventListener('change', e => {
-    state.betweenStart = new Date(e.target.value + 'T00:00:00').getTime(); _zoomReset = true; updatePlot();
-  });
-  document.getElementById('date-end').addEventListener('change', e => {
-    state.betweenEnd = new Date(e.target.value + 'T23:59:59').getTime(); _zoomReset = true; updatePlot();
-  });
+  // From/To: redraw only once a date is finished, not at every digit typed.
+  // A date box fires 'change' each time a part of it becomes valid (day,
+  // month, then each digit of the year), and every redraw takes seconds.
+  // A new date is applied on Enter, when the box loses focus, or after
+  // 1.5 s without typing (which also covers picking from the calendar).
+  // A half-typed year (outside 1990-2100) is never applied.
+  (function() {
+    const DATE_SETTLE_MS = 1500;
+    const timers = {};
+    function applyDate(inp) {
+      clearTimeout(timers[inp.id]); timers[inp.id] = null;
+      const v = inp.value;
+      if (!v) return;
+      const y = parseInt(v.slice(0, 4), 10);
+      if (!(y >= 1990 && y <= 2100)) return;
+      const isStart = inp.id === 'date-start';
+      const ms = new Date(v + (isStart ? 'T00:00:00' : 'T23:59:59')).getTime();
+      const key = isStart ? 'betweenStart' : 'betweenEnd';
+      if (state[key] === ms) return;
+      state[key] = ms; _zoomReset = true; updatePlot();
+    }
+    function settle(inp) {
+      clearTimeout(timers[inp.id]);
+      timers[inp.id] = setTimeout(() => applyDate(inp), DATE_SETTLE_MS);
+    }
+    ['date-start', 'date-end'].forEach(id => {
+      const inp = document.getElementById(id);
+      inp.addEventListener('change', () => settle(inp));
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); applyDate(inp); }
+        else if (timers[id]) settle(inp);   // still typing: push the redraw back
+      });
+      inp.addEventListener('blur', () => { if (timers[id]) applyDate(inp); });
+    });
+  })();
   document.getElementById('year-select').addEventListener('change', e => {
     state.selectedYear = parseInt(e.target.value); _zoomReset = true; updatePlot();
   });

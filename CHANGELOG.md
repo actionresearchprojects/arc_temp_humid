@@ -1,5 +1,8 @@
 ## Changelog
 
+### 2026-12-07 23:31:19 CST
+- **Fix: the From/To dates no longer redraw the chart at every digit typed** - A date box fires `change` each time a part of it becomes valid (day, month, then each digit of the year), and each redraw takes seconds, so typing one date meant several long waits. A new date is now applied on Enter, when the box loses focus, or after 1.5 s without typing (which also covers picking from the calendar), and a half-typed year outside 1990-2100 is never applied. Tested in Chrome: typing a full date gives one redraw, Enter applies straight away with no second redraw. Same change in arc_tz_line.
+
 ### 2026-12-07 23:23:35 CST
 - **Rename: MUHAS House is Muha House** - The building is "Muha House" (Kiswahili "Nyumba ya Muha"), not an acronym. The dataset key, i18n key and data folder follow (`muhas` -> `muha`, `data/muha/663451.xlsx`); nothing else referred to the old key yet.
 - **Location: the Muha House TinyTag is in the bedroom** - Per Andy: 1.5 m above finished floor level on the internal rear wall, centred on plan, just above the bed head. Logger 663451 is now named "Bedroom" ("Chumba cha kulala") and its `logger_locations.json` period is confirmed as `BUILDING-INTERIOR-BEDROOM-H1500` from 2026-11-25T13:04.
