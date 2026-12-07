@@ -1,5 +1,10 @@
 ## Changelog
 
+### 2026-12-07 23:58:42 CST
+- **Fix: compare-mode set labels ignored loggers picked from other buildings** - `describeCompareDiffs()` only read the set's own-dataset loggers, so a set holding only another building's logger (e.g. Muha House's bedroom picked while viewing House 5) was labelled "No loggers". It now counts cross-building loggers too (line graph only, the one chart that draws them).
+- **Change: set labels describe what is in a set instead of counting sensors** - e.g. "House 5 · Bedrooms 1–4 (Omnisense)" rather than "4 Omnisense". Loggers are grouped by building; numbered rooms with the same qualifier fold into ranges (1–4, or 1, 3–4); the sensor type is stated once when a building's loggers share it, per room group otherwise; more than four groups collapse to the first three + "N more". A set whose loggers have no readings in the dates on screen says "no data for these dates", or lists the ones without data ("no data: Bedroom 4"). The same summary now sits beside each Set heading in the sidebar, so a collapsed set still says what it holds. New i18n keys `cmpNoDataDates`, `cmpNoData`, `cmpMore` (en/sw). Same change in arc_tz_line.
+- **Noted** - Omnisense 3276012B (House 5 Bedroom 4) has no readings after 2026-11-24 03:00 EAT; the new label surfaced it.
+
 ### 2026-12-07 23:31:19 CST
 - **Fix: the From/To dates no longer redraw the chart at every digit typed** - A date box fires `change` each time a part of it becomes valid (day, month, then each digit of the year), and each redraw takes seconds, so typing one date meant several long waits. A new date is now applied on Enter, when the box loses focus, or after 1.5 s without typing (which also covers picking from the calendar), and a half-typed year outside 1990-2100 is never applied. Tested in Chrome: typing a full date gives one redraw, Enter applies straight away with no second redraw. Same change in arc_tz_line.
 
