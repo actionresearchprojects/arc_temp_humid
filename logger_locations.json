@@ -391,6 +391,19 @@
     ]
    }
   },
+  "muhas": {
+   "663451": {
+    "periods": [
+     {
+      "code": null,
+      "status": "needs-code",
+      "from": "2026-11-25T13:04",
+      "to": null,
+      "note": "TinyTag S/N 663451 (TGP-4500) in MUHAS House. Room not recorded yet."
+     }
+    ]
+   }
+  },
   "grove": {
    "1C290049": {
     "periods": [

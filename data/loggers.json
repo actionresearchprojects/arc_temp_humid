@@ -367,6 +367,39 @@
       }
     ]
   },
+  "muhas": {
+    "label": "MUHAS House",
+    "hasCategories": true,
+    "externalLoggers": [
+      {
+        "id": "External Historical (Open-Meteo)",
+        "label": "Historical Temperature (Open-Meteo)"
+      }
+    ],
+    "loggers": [
+      {
+        "id": "External Historical (Open-Meteo)",
+        "name": "Historical Temperature",
+        "source": "Open-Meteo",
+        "section": "external",
+        "showInLine": true,
+        "showInHistogram": true,
+        "showInPeriodic": true,
+        "showInComfort": false
+      },
+      {
+        "id": "663451",
+        "name": "Room not recorded",
+        "source": "TinyTag",
+        "section": "room",
+        "showInLine": true,
+        "showInHistogram": true,
+        "showInPeriodic": true,
+        "showInComfort": true,
+        "external_source": "External Historical (Open-Meteo)"
+      }
+    ]
+  },
   "grove": {
     "label": "Grove Cottage",
     "hasCategories": true,
