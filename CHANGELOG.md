@@ -1,5 +1,10 @@
 ## Changelog
 
+### 2026-12-08 00:32:04 CST
+- **Fix: compare-set "no data" note named rooms, not sensors** - House 5 has a TinyTag and an Omnisense in each bedroom, both called "Bedroom N", so "no data: Bedroom 1, Bedroom 2, Bedroom 3, Bedroom 4" read as if every bedroom was empty while the TinyTags were plotting (2024 range; the Omnisense sensors start Jan 2026). The note now uses the same grouping as the label and always gives the sensor type: "no data: Bedrooms 1–4 (Omnisense)".
+- **Fix: long compare-set labels squeezed the chart** - Plotly widens the legend to the longest name, which halved the plot. Set labels now wrap at about 52 characters (`cmpWrap`), never inside brackets. Same changes in arc_tz_line.
+- **Noted, not changed** - Schoolteacher's House TinyTag (`tinytag`, S/N 759498) humidity looks faulty: of 7,709 readings 3,592 are >= 95 %RH and 1,490 are < 5 %RH, 2024-06-02 to 2026-06-12. Temperature looks normal.
+
 ### 2026-12-07 23:58:42 CST
 - **Fix: compare-mode set labels ignored loggers picked from other buildings** - `describeCompareDiffs()` only read the set's own-dataset loggers, so a set holding only another building's logger (e.g. Muha House's bedroom picked while viewing House 5) was labelled "No loggers". It now counts cross-building loggers too (line graph only, the one chart that draws them).
 - **Change: set labels describe what is in a set instead of counting sensors** - e.g. "House 5 · Bedrooms 1–4 (Omnisense)" rather than "4 Omnisense". Loggers are grouped by building; numbered rooms with the same qualifier fold into ranges (1–4, or 1, 3–4); the sensor type is stated once when a building's loggers share it, per room group otherwise; more than four groups collapse to the first three + "N more". A set whose loggers have no readings in the dates on screen says "no data for these dates", or lists the ones without data ("no data: Bedroom 4"). The same summary now sits beside each Set heading in the sidebar, so a collapsed set still says what it holds. New i18n keys `cmpNoDataDates`, `cmpNoData`, `cmpMore` (en/sw). Same change in arc_tz_line.

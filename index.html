@@ -2256,42 +2256,67 @@ function cmpHasData(e, range) {
   const ds = ALL_DATA[e.ds], s = ds && ds.series && ds.series[e.id];
   return !!(s && s.timestamps && s.timestamps.length && tsRange(s.timestamps, range.start, range.end));
 }
+// Rooms in one building as compact text: numbered rooms with the same qualifier
+// fold into ranges, and the sensor type is always given (once if shared, per
+// room group if not), so "Bedrooms 1–4 (Omnisense)" is never mistaken for the
+// TinyTags in the same rooms.
+function cmpGroupText(list) {
+  const src = e => (e.meta.loggerSources && e.meta.loggerSources[e.id]) || '';
+  const srcs = [...new Set(list.map(src))].filter(Boolean);
+  const shared = srcs.length === 1 ? srcs[0] : '';
+  const groups = [], gi = {};
+  for (const e of list) {
+    const name = lnFrom(e.meta, e.id);
+    const mm = name.match(/^(.*?\D)\s*(\d+)(\s.*)?$/);
+    let base = name, num = null, qual = '';
+    if (mm && mm[1].trim()) { base = mm[1].trim(); num = +mm[2]; qual = mm[3] || ''; }
+    const key = base + '|' + qual + '|' + (num === null ? 'n' : 'y');
+    if (!gi[key]) { gi[key] = {base, qual, nums: [], srcs: new Set()}; groups.push(gi[key]); }
+    if (num !== null) gi[key].nums.push(num);
+    gi[key].srcs.add(src(e));
+  }
+  const txt = groups.map(g => {
+    const u = [...new Set(g.nums)];
+    let t2 = !u.length ? g.base : u.length === 1 ? g.base + ' ' + u[0] : cmpPlural(g.base) + ' ' + cmpRangeText(u);
+    t2 += g.qual;
+    if (!shared) { const gs = [...g.srcs].filter(Boolean); if (gs.length) t2 += ' (' + gs.join(' + ') + ')'; }
+    return t2;
+  });
+  let body = txt.length > 4 ? txt.slice(0, 3).join(', ') + ' + ' + (txt.length - 3) + ' ' + t('cmpMore') : txt.join(', ');
+  if (shared) body += ' (' + shared + ')';
+  return body;
+}
 function cmpDescribe(entries, range) {
   const order = [], byB = {};
   for (const e of entries) {
     if (!byB[e.building]) { byB[e.building] = []; order.push(e.building); }
     byB[e.building].push(e);
   }
-  const src = e => (e.meta.loggerSources && e.meta.loggerSources[e.id]) || '';
   return order.map(b => {
     const list = byB[b];
-    const srcs = [...new Set(list.map(src))];
-    const shared = srcs.length === 1 ? srcs[0] : '';
-    const groups = [], gi = {};
-    for (const e of list) {
-      const name = lnFrom(e.meta, e.id);
-      const mm = name.match(/^(.*?\D)\s*(\d+)(\s.*)?$/);
-      let base = name, num = null, qual = '';
-      if (mm && mm[1].trim()) { base = mm[1].trim(); num = +mm[2]; qual = mm[3] || ''; }
-      const key = base + '|' + qual + '|' + (num === null ? 'n' : 'y');
-      if (!gi[key]) { gi[key] = {base, qual, nums: [], srcs: new Set()}; groups.push(gi[key]); }
-      if (num !== null) gi[key].nums.push(num);
-      gi[key].srcs.add(src(e));
-    }
-    const txt = groups.map(g => {
-      const u = [...new Set(g.nums)];
-      let s = !u.length ? g.base : u.length === 1 ? g.base + ' ' + u[0] : cmpPlural(g.base) + ' ' + cmpRangeText(u);
-      s += g.qual;
-      if (!shared) { const gs = [...g.srcs].filter(Boolean); if (gs.length) s += ' (' + gs.join(' + ') + ')'; }
-      return s;
-    });
-    let body = txt.length > 4 ? txt.slice(0, 3).join(', ') + ' + ' + (txt.length - 3) + ' ' + t('cmpMore') : txt.join(', ');
-    if (shared) body += ' (' + shared + ')';
+    let body = cmpGroupText(list);
     const missing = list.filter(e => !cmpHasData(e, range));
     if (missing.length === list.length) body += ' – ' + t('cmpNoDataDates');
-    else if (missing.length) body += ' – ' + t('cmpNoData') + ': ' + missing.map(e => lnFrom(e.meta, e.id)).join(', ');
+    else if (missing.length) body += ' – ' + t('cmpNoData') + ': ' + cmpGroupText(missing);
     return (b ? t(b) + ' · ' : '') + body;
   }).join(' + ');
+}
+// Legend lines wrap rather than widen the legend, which squeezes the plot.
+// Greedy word wrap that never breaks inside brackets, so "(TinyTag + Omnisense)"
+// stays on one line.
+function cmpWrap(text, width) {
+  width = width || 52;
+  if (text.length <= width) return text;
+  const words = text.split(' '), out = [];
+  let line = '', depth = 0;
+  for (const w of words) {
+    const canBreak = depth === 0 && line;
+    if (canBreak && (line + ' ' + w).length > width) { out.push(line); line = w; }
+    else line = line ? line + ' ' + w : w;
+    for (const c of w) { if (c === '(') depth++; else if (c === ')') depth = Math.max(0, depth - 1); }
+  }
+  if (line) out.push(line);
+  return out.join('<br>');
 }
 
 // Describe what distinguishes each compare set from the others
@@ -2391,7 +2416,7 @@ function getCompareIterations() {
     const colorMap = {};
     loggerList.forEach((lid, i) => { colorMap[lid] = shades[i]; });
     const diffDesc = diffs[si] || '';
-    const legendName = COMPARE_SET_NAMES[si] + (diffDesc ? ': ' + diffDesc : '');
+    const legendName = cmpWrap(COMPARE_SET_NAMES[si] + (diffDesc ? ': ' + diffDesc : ''));
     iterations.push({
       selectedLoggers: isComfort ? cs.selectedRoomLoggers : cs.selectedLoggers,
       selectedCrossLoggers: cs.selectedCrossLoggers || {},
