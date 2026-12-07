@@ -1,5 +1,10 @@
 ## Changelog
 
+### 2026-12-07 23:23:35 CST
+- **Rename: MUHAS House is Muha House** - The building is "Muha House" (Kiswahili "Nyumba ya Muha"), not an acronym. The dataset key, i18n key and data folder follow (`muhas` -> `muha`, `data/muha/663451.xlsx`); nothing else referred to the old key yet.
+- **Location: the Muha House TinyTag is in the bedroom** - Per Andy: 1.5 m above finished floor level on the internal rear wall, centred on plan, just above the bed head. Logger 663451 is now named "Bedroom" ("Chumba cha kulala") and its `logger_locations.json` period is confirmed as `BUILDING-INTERIOR-BEDROOM-H1500` from 2026-11-25T13:04.
+- **Verified** - Full and `--auto` builds: House 5, Schoolteacher's House, Grove and Holywell snapshot data unchanged; the Muha House readings are identical to the previous `muhas` entry; no "MUHAS"/"muhas" left in any output; the last inline script parses.
+
 ### 2026-12-07 23:07:38 CST
 - **Add: MUHAS House, a third ARC Tanzania building** - New dataset `muhas` ("MUHAS House", Kiswahili "Nyumba ya MUHAS"), a member of the `arc_tz` region alongside House 5 and Schoolteacher's House, and listed under ARC Tanzania in the building selector. One TinyTag, S/N 663451 (TGP-4500), 144 hourly readings from 2026-11-25 13:04 to 2026-12-01 12:04 EAT, in `data/muhas/663451.xlsx` (named by serial, like House 5's files).
 - **Newer TinyTag export layout** - This file comes from a newer TinyTag Explorer: the `Readings` sheet has its header on row 1 and the serial/description sit on a separate `Statistics` sheet, so the dataset uses `skip_rows: 1` (Schoolteacher's files need 7, House 5's 350). Same three columns are read (time, temperature, humidity).

@@ -367,8 +367,8 @@
       }
     ]
   },
-  "muhas": {
-    "label": "MUHAS House",
+  "muha": {
+    "label": "Muha House",
     "hasCategories": true,
     "externalLoggers": [
       {
@@ -389,7 +389,7 @@
       },
       {
         "id": "663451",
-        "name": "Room not recorded",
+        "name": "Bedroom",
         "source": "TinyTag",
         "section": "room",
         "showInLine": true,

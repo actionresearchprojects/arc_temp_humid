@@ -3,7 +3,7 @@
 Build script for House 5 TinyTag logger dashboard.
 
 To update with new data:
-  1. Add/replace .xlsx files in data/house5/, data/schoolteacher/ or data/muhas/
+  1. Add/replace .xlsx files in data/house5/, data/schoolteacher/ or data/muha/
   2. Run: python build.py
   3. git add index.html && git commit -m "update data" && git push
 
@@ -378,7 +378,7 @@ DATASETS = {
     "arc_tz": {
         "label": "ARC Tanzania",
         "region": "regionTz",
-        "combine": ["house5", "schoolteacher", "muhas"],
+        "combine": ["house5", "schoolteacher", "muha"],
         "timezone": "Africa/Dar_es_Salaam",
         "tz_label": "EAT, UTC+03:00",
         "season_scheme": "tz",
@@ -484,10 +484,10 @@ DATASETS = {
         # Per-dataset name overrides
         "logger_name_overrides": {"tinytag": "Bedroom 1"},
     },
-    "muhas": {
-        "label": "MUHAS House",
+    "muha": {
+        "label": "Muha House",
         "region": "regionTz",
-        "building": "muhas",
+        "building": "muha",
         "timezone": "Africa/Dar_es_Salaam",
         "tz_label": "EAT, UTC+03:00",
         "season_scheme": "tz",
@@ -499,7 +499,7 @@ DATASETS = {
         # One TinyTag (S/N 663451, TGP-4500), file named by serial like House 5's.
         # Newer TinyTag Explorer export: header on row 1, serial on a separate
         # Statistics sheet, so only one row to skip.
-        "folder": Path("data/muhas"),
+        "folder": Path("data/muha"),
         "skip_rows": 1,
         "external_logger": OPENMETEO_HISTORICAL_ID,
         "external_sensors": [OPENMETEO_HISTORICAL_ID],
@@ -605,7 +605,7 @@ LOGGER_NAMES = {
     "759489": "Bedroom 4 (above ceiling)",
     "tinytag": "Bedroom 1",           # Schoolteacher's House TinyTag (data/schoolteacher/tinytag.xlsx)
     "govee":  "Living Space",
-    "663451": "Room not recorded",    # MUHAS House TinyTag (data/muhas/663451.xlsx); rename once the room is known
+    "663451": "Bedroom",              # Muha House TinyTag (data/muha/663451.xlsx): 1.5 m above FFL, centred on the internal rear wall, above the bed (Andy)
     # Omnisense sensors
     "320E02D1": "Weather Station T&RH",
     "327601CB": "Bedroom 2",
@@ -650,7 +650,7 @@ LOGGER_NAMES_SW = {
     "759489": "Chumba cha kulala 4 (juu ya dari)",
     "tinytag": "Chumba cha kulala 1",
     "govee": "Eneo la kuishi",
-    "663451": "Chumba hakijatajwa",
+    "663451": "Chumba cha kulala",
     "320E02D1": "Kituo cha Hali ya Hewa T&RH",
     "327601CB": "Chumba cha kulala 2",
     "32760371": "Chumba cha kulala 3",
@@ -2161,7 +2161,7 @@ hr.divider { border: none; border-top: 1px solid #eee; margin: 2px 0; }
             <option value="arc_tz" data-i18n="arc_tz" data-opt-group="1">ARC Tanzania</option>
             <option value="house5" data-i18n="house5" data-i18n-indent="1">&nbsp;&nbsp;&nbsp;House 5</option>
             <option value="schoolteacher" data-i18n="schoolteacher" data-i18n-indent="1">&nbsp;&nbsp;&nbsp;Schoolteacher's House</option>
-            <option value="muhas" data-i18n="muhas" data-i18n-indent="1">&nbsp;&nbsp;&nbsp;MUHAS House</option>
+            <option value="muha" data-i18n="muha" data-i18n-indent="1">&nbsp;&nbsp;&nbsp;Muha House</option>
             <option value="arc_uk" data-i18n="arc_uk" data-opt-group="1">ARC UK</option>
             <option value="grove" data-i18n="grove" data-i18n-indent="1">&nbsp;&nbsp;&nbsp;Grove Cottage</option>
             <option value="holywell" data-i18n="holywell" data-i18n-indent="1">&nbsp;&nbsp;&nbsp;Holywell Barn</option>
@@ -2452,7 +2452,7 @@ const I18N = {
     // Dataset labels
     house5: 'House 5',
     schoolteacher: "Schoolteacher's House",
-    muhas: 'MUHAS House',
+    muha: 'Muha House',
     grove: 'Grove Cottage',
     holywell: 'Holywell Barn',
     arc_tz: 'ARC Tanzania',
@@ -2685,7 +2685,7 @@ const I18N = {
     aboveLower: 'Juu ya mpaka wa chini',
     house5: 'Nyumba 5',
     schoolteacher: 'Nyumba ya Mwalimu',
-    muhas: 'Nyumba ya MUHAS',
+    muha: 'Nyumba ya Muha',
     grove: 'Grove Cottage',
     holywell: 'Holywell Barn',
     arc_tz: 'ARC Tanzania',

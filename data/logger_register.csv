@@ -30,7 +30,7 @@ house5,32760048,Bedroom 4 (below metal roof) – Ambient adjacent surface,Omnise
 house5,32760208,Washrooms area,Omnisense,room,,,,suggested,BUILDING-INTERIOR-WASHROOMS,
 schoolteacher,tinytag,Bedroom 1,TinyTag,room,,,,suggested,BUILDING-INTERIOR-BEDROOM1,TinyTag S/N 759498 in the Schoolteacher's House.
 schoolteacher,govee,Living Space,Govee Smart Hygrometer,room,,,,suggested,BUILDING-INTERIOR-LIVINGROOM,Govee 'Living Space'.
-muhas,663451,Room not recorded,TinyTag,room,2026-11-25T13:04,,,needs-code,,TinyTag S/N 663451 (TGP-4500) in MUHAS House. Room not recorded yet.
+muha,663451,Bedroom,TinyTag,room,2026-11-25T13:04,,BUILDING-INTERIOR-BEDROOM-H1500,confirmed,,"TinyTag S/N 663451 (TGP-4500) in Muha House: the bedroom, 1.5 m above finished floor level on the internal rear wall, centred on plan, just above the bed head (Andy, 7 Dec 2026)."
 grove,1C290049,External Ambient,Omnisense,external,,,,needs-code,,External ambient. Position name to agree.
 grove,169502D1,Living Room (No. 57),Omnisense,room,,,,suggested,BUILDING-INTERIOR-LIVINGROOM,
 holywell,19550131,External Ambient (full shade),Omnisense,external,,,,needs-code,,"External ambient, full shade. Position name to agree."

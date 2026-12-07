@@ -391,15 +391,15 @@
     ]
    }
   },
-  "muhas": {
+  "muha": {
    "663451": {
     "periods": [
      {
-      "code": null,
-      "status": "needs-code",
+      "code": "BUILDING-INTERIOR-BEDROOM-H1500",
+      "status": "confirmed",
       "from": "2026-11-25T13:04",
       "to": null,
-      "note": "TinyTag S/N 663451 (TGP-4500) in MUHAS House. Room not recorded yet."
+      "note": "TinyTag S/N 663451 (TGP-4500) in Muha House: the bedroom, 1.5 m above finished floor level on the internal rear wall, centred on plan, just above the bed head (Andy, 7 Dec 2026)."
      }
     ]
    }
