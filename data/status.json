@@ -1,42 +1,42 @@
 {
-  "checked_at": "2026-12-16 00:08 UTC",
-  "checked_at_utc": "2026-12-16T00:08Z",
+  "checked_at": "2026-12-16 15:12 UTC",
+  "checked_at_utc": "2026-12-16T15:12Z",
   "overall": "stale",
   "sources": [
     {
       "key": "omnisense_weather",
       "label": "Omnisense: weather station (Tanzania)",
       "status": "stale",
-      "fetch_date": "2026-12-16 03:07 EAT",
-      "fetch_date_utc": "2026-12-16T00:07Z",
+      "fetch_date": "2026-12-16 18:11 EAT",
+      "fetch_date_utc": "2026-12-16T15:11Z",
       "fetch_age_hours": 0.0,
       "fetch_status": "ok",
       "data_date": "2026-11-28 12:11 EAT",
       "data_date_utc": "2026-11-28T09:11Z",
-      "data_age_hours": 423.0,
+      "data_age_hours": 438.0,
       "data_status": "stale",
       "note": "",
       "gateway_date": "2026-12-15 23:58 EAT",
       "gateway_date_utc": "2026-12-15T20:58Z",
-      "gateway_age_hours": 3.2,
+      "gateway_age_hours": 18.2,
       "gateway_status": "warn"
     },
     {
       "key": "omnisense_temp_humid",
       "label": "Omnisense: room temp/humidity (Tanzania)",
       "status": "stale",
-      "fetch_date": "2026-12-16 03:07 EAT",
-      "fetch_date_utc": "2026-12-16T00:07Z",
+      "fetch_date": "2026-12-16 18:11 EAT",
+      "fetch_date_utc": "2026-12-16T15:11Z",
       "fetch_age_hours": 0.0,
       "fetch_status": "ok",
       "data_date": "2026-12-15 23:59 EAT",
       "data_date_utc": "2026-12-15T20:59Z",
-      "data_age_hours": 3.1,
+      "data_age_hours": 18.2,
       "data_status": "stale",
       "note": "",
       "gateway_date": "2026-12-15 23:58 EAT",
       "gateway_date_utc": "2026-12-15T20:58Z",
-      "gateway_age_hours": 3.2,
+      "gateway_age_hours": 18.2,
       "gateway_status": "warn",
       "series": [
         {
@@ -44,7 +44,7 @@
           "label": "Bedroom 1",
           "data_date": "2026-12-15 23:59 EAT",
           "data_date_utc": "2026-12-15T20:59Z",
-          "data_age_hours": 3.2,
+          "data_age_hours": 18.2,
           "data_status": "ok"
         },
         {
@@ -52,7 +52,7 @@
           "label": "Bedroom 2",
           "data_date": "2026-12-15 23:57 EAT",
           "data_date_utc": "2026-12-15T20:57Z",
-          "data_age_hours": 3.2,
+          "data_age_hours": 18.3,
           "data_status": "ok"
         },
         {
@@ -60,7 +60,7 @@
           "label": "Bedroom 3",
           "data_date": "2026-12-15 23:57 EAT",
           "data_date_utc": "2026-12-15T20:57Z",
-          "data_age_hours": 3.2,
+          "data_age_hours": 18.3,
           "data_status": "ok"
         },
         {
@@ -68,7 +68,7 @@
           "label": "Bedroom 4",
           "data_date": "2026-11-24 06:26 EAT",
           "data_date_utc": "2026-11-24T03:26Z",
-          "data_age_hours": 524.7,
+          "data_age_hours": 539.8,
           "data_status": "stale"
         },
         {
@@ -76,7 +76,7 @@
           "label": "Bedroom 4 (above ceiling)",
           "data_date": "2026-12-15 23:58 EAT",
           "data_date_utc": "2026-12-15T20:58Z",
-          "data_age_hours": 3.2,
+          "data_age_hours": 18.2,
           "data_status": "ok"
         },
         {
@@ -84,7 +84,7 @@
           "label": "Bedroom 4 (below metal roof)",
           "data_date": "2026-12-15 23:59 EAT",
           "data_date_utc": "2026-12-15T20:59Z",
-          "data_age_hours": 3.1,
+          "data_age_hours": 18.2,
           "data_status": "ok"
         },
         {
@@ -92,7 +92,7 @@
           "label": "Kitchen",
           "data_date": "2026-12-15 23:59 EAT",
           "data_date_utc": "2026-12-15T20:59Z",
-          "data_age_hours": 3.2,
+          "data_age_hours": 18.2,
           "data_status": "ok"
         },
         {
@@ -100,7 +100,7 @@
           "label": "Living Room",
           "data_date": "2026-12-15 23:55 EAT",
           "data_date_utc": "2026-12-15T20:55Z",
-          "data_age_hours": 3.2,
+          "data_age_hours": 18.3,
           "data_status": "ok"
         },
         {
@@ -108,7 +108,7 @@
           "label": "Study",
           "data_date": "2026-12-15 23:56 EAT",
           "data_date_utc": "2026-12-15T20:56Z",
-          "data_age_hours": 3.2,
+          "data_age_hours": 18.3,
           "data_status": "ok"
         },
         {
@@ -116,7 +116,7 @@
           "label": "Washrooms area",
           "data_date": "2026-12-15 23:57 EAT",
           "data_date_utc": "2026-12-15T20:57Z",
-          "data_age_hours": 3.2,
+          "data_age_hours": 18.3,
           "data_status": "ok"
         },
         {
@@ -124,7 +124,7 @@
           "label": "Weather Station T&RH",
           "data_date": "2026-12-15 23:55 EAT",
           "data_date_utc": "2026-12-15T20:55Z",
-          "data_age_hours": 3.2,
+          "data_age_hours": 18.3,
           "data_status": "ok"
         }
       ]
@@ -133,13 +133,13 @@
       "key": "omnisense_uk",
       "label": "Omnisense: room temp/humidity (UK)",
       "status": "ok",
-      "fetch_date": "2026-12-16 00:08 GMT",
-      "fetch_date_utc": "2026-12-16T00:08Z",
+      "fetch_date": "2026-12-16 15:12 GMT",
+      "fetch_date_utc": "2026-12-16T15:12Z",
       "fetch_age_hours": 0.0,
       "fetch_status": "ok",
       "data_date": "2026-12-15 23:58 GMT",
       "data_date_utc": "2026-12-15T23:58Z",
-      "data_age_hours": 0.2,
+      "data_age_hours": 15.2,
       "data_status": "ok",
       "note": "",
       "series": [
@@ -148,7 +148,7 @@
           "label": "Grove Cottage: External Ambient",
           "data_date": "2026-12-15 23:58 GMT",
           "data_date_utc": "2026-12-15T23:58Z",
-          "data_age_hours": 0.2,
+          "data_age_hours": 15.2,
           "data_status": "ok"
         },
         {
@@ -156,7 +156,7 @@
           "label": "Grove Cottage: Living Room (No. 57)",
           "data_date": "2026-12-15 23:58 GMT",
           "data_date_utc": "2026-12-15T23:58Z",
-          "data_age_hours": 0.2,
+          "data_age_hours": 15.2,
           "data_status": "ok"
         },
         {
@@ -164,7 +164,7 @@
           "label": "Holywell Barn: External Ambient (full shade)",
           "data_date": "2026-12-15 23:57 GMT",
           "data_date_utc": "2026-12-15T23:57Z",
-          "data_age_hours": 0.2,
+          "data_age_hours": 15.3,
           "data_status": "ok"
         },
         {
@@ -172,7 +172,7 @@
           "label": "Holywell Barn: Living Room",
           "data_date": "2026-12-15 23:08 GMT",
           "data_date_utc": "2026-12-15T23:08Z",
-          "data_age_hours": 1.0,
+          "data_age_hours": 16.1,
           "data_status": "ok"
         }
       ]
@@ -181,13 +181,13 @@
       "key": "openmeteo_hist",
       "label": "Open-Meteo historical (Tanzania)",
       "status": "ok",
-      "fetch_date": "2026-12-16 03:06 EAT",
-      "fetch_date_utc": "2026-12-16T00:06Z",
+      "fetch_date": "2026-12-16 18:10 EAT",
+      "fetch_date_utc": "2026-12-16T15:10Z",
       "fetch_age_hours": 0.0,
       "fetch_status": "ok",
       "data_date": "2026-12-15 23:00 EAT",
       "data_date_utc": "2026-12-15T20:00Z",
-      "data_age_hours": 4.1,
+      "data_age_hours": 19.2,
       "data_status": "ok",
       "note": ""
     },
@@ -195,8 +195,8 @@
       "key": "openmeteo_fc",
       "label": "Open-Meteo forecast (Tanzania)",
       "status": "ok",
-      "fetch_date": "2026-12-16 03:06 EAT",
-      "fetch_date_utc": "2026-12-16T00:06Z",
+      "fetch_date": "2026-12-16 18:10 EAT",
+      "fetch_date_utc": "2026-12-16T15:10Z",
       "fetch_age_hours": 0.0,
       "fetch_status": "ok",
       "data_date": "2026-12-31 23:00 EAT",
@@ -209,13 +209,13 @@
       "key": "openmeteo_grove_hist",
       "label": "Open-Meteo historical (Grove Cottage)",
       "status": "ok",
-      "fetch_date": "2026-12-16 00:06 GMT",
-      "fetch_date_utc": "2026-12-16T00:06Z",
+      "fetch_date": "2026-12-16 15:10 GMT",
+      "fetch_date_utc": "2026-12-16T15:10Z",
       "fetch_age_hours": 0.0,
       "fetch_status": "ok",
       "data_date": "2026-12-15 23:00 GMT",
       "data_date_utc": "2026-12-15T23:00Z",
-      "data_age_hours": 1.1,
+      "data_age_hours": 16.2,
       "data_status": "ok",
       "note": ""
     },
@@ -223,12 +223,12 @@
       "key": "openmeteo_grove_fc",
       "label": "Open-Meteo forecast (Grove Cottage)",
       "status": "ok",
-      "fetch_date": "2026-12-14 20:32 GMT",
-      "fetch_date_utc": "2026-12-14T20:32Z",
-      "fetch_age_hours": 27.6,
+      "fetch_date": "2026-12-16 15:10 GMT",
+      "fetch_date_utc": "2026-12-16T15:10Z",
+      "fetch_age_hours": 0.0,
       "fetch_status": "ok",
-      "data_date": "2026-12-29 23:00 GMT",
-      "data_date_utc": "2026-12-29T23:00Z",
+      "data_date": "2026-12-31 23:00 GMT",
+      "data_date_utc": "2026-12-31T23:00Z",
       "data_age_hours": null,
       "data_status": "ok",
       "note": "Latest data shows forecast horizon (~16 days out); fetch date is the freshness signal"
@@ -237,13 +237,13 @@
       "key": "openmeteo_holywell_hist",
       "label": "Open-Meteo historical (Holywell Barn)",
       "status": "ok",
-      "fetch_date": "2026-12-16 00:07 GMT",
-      "fetch_date_utc": "2026-12-16T00:07Z",
+      "fetch_date": "2026-12-16 15:10 GMT",
+      "fetch_date_utc": "2026-12-16T15:10Z",
       "fetch_age_hours": 0.0,
       "fetch_status": "ok",
       "data_date": "2026-12-15 23:00 GMT",
       "data_date_utc": "2026-12-15T23:00Z",
-      "data_age_hours": 1.1,
+      "data_age_hours": 16.2,
       "data_status": "ok",
       "note": ""
     },
@@ -253,7 +253,7 @@
       "status": "ok",
       "fetch_date": "2026-12-16 00:07 GMT",
       "fetch_date_utc": "2026-12-16T00:07Z",
-      "fetch_age_hours": 0.0,
+      "fetch_age_hours": 15.1,
       "fetch_status": "ok",
       "data_date": "2026-12-31 23:00 GMT",
       "data_date_utc": "2026-12-31T23:00Z",
@@ -271,7 +271,7 @@
       "fetch_status": "unknown",
       "data_date": "2026-07-01 00:00 UTC",
       "data_date_utc": "2026-07-01T00:00Z",
-      "data_age_hours": 4032.1,
+      "data_age_hours": 4047.2,
       "data_status": "stale",
       "note": "Monthly index; NOAA publishes with up to ~3 month lag - alerts only if data is >120 days old"
     },
@@ -285,7 +285,7 @@
       "fetch_status": "unknown",
       "data_date": "2026-12-07 00:00 UTC",
       "data_date_utc": "2026-12-07T00:00Z",
-      "data_age_hours": 216.1,
+      "data_age_hours": 231.2,
       "data_status": "ok",
       "note": "Weekly index from BoM; up to 14 days lag is normal"
     },
@@ -299,7 +299,7 @@
       "fetch_status": "unknown",
       "data_date": "2026-12-11 00:00 UTC",
       "data_date_utc": "2026-12-11T00:00Z",
-      "data_age_hours": 120.1,
+      "data_age_hours": 135.2,
       "data_status": "ok",
       "note": "Daily index; NOAA typically lags 2-5 days"
     }

@@ -349242,6 +349242,7 @@ sensorId,port,read_date,temperature,humidity,gpkg,dew_point,wood_Pct,t_diff,batt
 24110216,1,2026-12-15 23:42:53,0,0,0,0,39.3,0,3.2
 24110216,1,2026-12-15 23:48:11,0,0,0,0,39.3,0,3.3
 24110216,1,2026-12-15 23:53:29,0,0,0,0,39.3,0,3.3
+24110216,1,2026-12-15 23:58:41,0,0,0,0,39.3,0,3.2
 sensor_desc,site_name
 59 Warmside. RH, T, +25 off north wall base, GF North Wall adj DPC & floor edge, +1.6m off west wall,Simmonds.Mills Retrofits
 sensorId,port,read_date,temperature,humidity,gpkg,dew_point,wood_Pct,t_diff,battery_voltage
@@ -388360,6 +388361,7 @@ sensorId,port,read_date,temperature,humidity,gpkg,dew_point,wood_Pct,t_diff,batt
 24110216,2,2026-12-15 23:42:53,0,0,0,0,39.3,0,3.2
 24110216,2,2026-12-15 23:48:11,0,0,0,0,39.3,0,3.3
 24110216,2,2026-12-15 23:53:29,0,0,0,0,39.3,0,3.3
+24110216,2,2026-12-15 23:58:41,0,0,0,0,39.3,0,3.2
 sensor_desc,site_name
 ,Simmonds.Mills Retrofits
 sensorId,port,read_date,temperature,humidity,gpkg,dew_point,wood_Pct,t_diff,battery_voltage
