@@ -1,5 +1,10 @@
 ## Changelog
 
+### 2026-12-17 01:03:18 CST
+- **New: "Download logger list (CSV)" button** under the Loggers list (requested by Andrew Simmonds). Downloads the logger register for every ARC building: dataset, logger ID, room name, make, section, location code (confirmed / suggested), position dates, and the readings the website holds for each position: first and last reading, number of readings, status (`live (updating)`, `no recent data`, `position ended`, `no data on the website for this position`), total days missing and each gap over one day. The CSV is built by `write_logger_register()` and embedded in the page (`LOGGER_REGISTER_CSV`), so the download needs no extra file on the site. New i18n key `downloadLoggerList` (en/sw; Kiswahili is a draft).
+- **Change: register columns** - `period_from`/`period_to` renamed `position_from`/`position_to` (they are the dates a logger held one position, not when it logged); new columns `first_reading`, `last_reading`, `readings`, `status`, `days_missing`, `gaps_over_1_day`. Reading figures use the same filtered data the charts plot, in site wall-clock time.
+- **Noted** - House 5 Omnisense sensors have about 113 days without readings in 2026 (gaps also in Omnisense's own export, so gateway outages, not a build fault). TinyTag 759519 (Bedroom 4 below metal roof) has no readings on the website after 2024-08-16. The 2026 positions of 861004, 861034 and 759489 have no data on the website yet.
+
 ### 2026-12-08 00:32:04 CST
 - **Fix: compare-set "no data" note named rooms, not sensors** - House 5 has a TinyTag and an Omnisense in each bedroom, both called "Bedroom N", so "no data: Bedroom 1, Bedroom 2, Bedroom 3, Bedroom 4" read as if every bedroom was empty while the TinyTags were plotting (2024 range; the Omnisense sensors start Jan 2026). The note now uses the same grouping as the label and always gives the sensor type: "no data: Bedrooms 1–4 (Omnisense)".
 - **Fix: long compare-set labels squeezed the chart** - Plotly widens the legend to the longest name, which halved the plot. Set labels now wrap at about 52 characters (`cmpWrap`), never inside brackets. Same changes in arc_tz_line.

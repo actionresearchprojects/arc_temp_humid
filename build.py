@@ -212,13 +212,65 @@ def load_logger_locations(path=LOGGER_LOCATIONS_FILE):
     return raw
 
 
-def write_logger_register(manifest, path=LOGGER_REGISTER_CSV):
-    """Export one row per logger per period. Only confirmed codes go in the
-    location_code column, so a guess can never be read as a fact; a logger with no
-    confirmed code reads as 'location not stated' in Pattern Lab."""
-    import csv
+REGISTER_GAP = pd.Timedelta(days=1)   # a silence longer than this is listed as missing data
+REGISTER_LOGGING_WINDOW = pd.Timedelta(days=3)   # last reading this close to the build = still logging
+
+
+def _reading_summary(key, df, lid, frm, to, build_end):
+    """First/last reading, count, status and gaps (> REGISTER_GAP) for one logger
+    within one position period, in the dataset's local wall-clock time."""
+    if df is None or df.empty or "logger_id" not in df.columns:
+        return ["", "", 0, "no data on the website", "", ""]
+    sub = df[df["logger_id"] == lid]
+    cols = [c for c in ("temperature", "humidity") if c in sub.columns]
+    if cols:
+        sub = sub[sub[cols].notna().any(axis=1)]
+    idx = sub.index
+    if len(idx) and idx.tz is not None:
+        idx = idx.tz_convert(dataset_tz(key)).tz_localize(None)
+    idx = idx.sort_values()
+    if frm:
+        idx = idx[idx >= pd.Timestamp(frm)]
+    if to:
+        idx = idx[idx < pd.Timestamp(to)]
+    if len(idx) == 0:
+        return ["", "", 0, "no data on the website for this position", "", ""]
+    first, last = idx[0], idx[-1]
+    if to:
+        status = "position ended"
+    elif build_end is not None and build_end - last <= REGISTER_LOGGING_WINDOW:
+        status = "live (updating)"
+    else:
+        status = "no recent data"
+    steps = idx.to_series().diff()
+    gaps = steps[steps > REGISTER_GAP]
+    days = lambda td: td.total_seconds() / 86400
+    parts = [f"{(t - g).strftime('%Y-%m-%d')} to {t.strftime('%Y-%m-%d')} ({days(g):.1f} days)"
+             for t, g in gaps.items()]
+    missing = round(sum(days(g) for g in gaps), 1) if len(gaps) else 0
+    fmt = "%Y-%m-%d %H:%M"
+    return [first.strftime(fmt), last.strftime(fmt), len(idx), status, missing, "; ".join(parts)]
+
+
+def write_logger_register(manifest, datasets_dfs=None, path=LOGGER_REGISTER_CSV):
+    """Export one row per logger per position period, with the readings the website
+    holds for that period (first, last, count, status, gaps over a day). Only
+    confirmed codes go in the location_code column, so a guess can never be read
+    as a fact; a logger with no confirmed code reads as 'location not stated' in
+    Pattern Lab. Returns the CSV text, which the page also offers as a download."""
+    import csv, io
+    datasets_dfs = datasets_dfs or {}
     locs = load_logger_locations()["loggers"]
     rows, missing, extra = [], [], []
+
+    def local_end(ds):
+        # "now" at the site: the dataset's own index runs into the future (forecast)
+        return pd.Timestamp.now(tz=dataset_tz(ds)).tz_localize(None)
+
+    def readings(ds, lid, per):
+        return _reading_summary(ds, datasets_dfs.get(ds), lid, per.get("from"), per.get("to"),
+                                local_end(ds))
+
     for ds, info in manifest.items():
         known = locs.get(ds, {})
         for lg in info["loggers"]:
@@ -232,9 +284,9 @@ def write_logger_register(manifest, path=LOGGER_REGISTER_CSV):
                 periods = entry["periods"]
             for per in periods:
                 rows.append([ds, lg["id"], lg.get("name", ""), lg.get("source", ""),
-                             lg.get("section", ""), per.get("from") or "", per.get("to") or "",
-                             per.get("code") or "", per.get("status"),
-                             per.get("suggested") or "", per.get("note") or ""])
+                             lg.get("section", ""), per.get("code") or "", per.get("status"),
+                             per.get("suggested") or "", per.get("from") or "", per.get("to") or ""]
+                            + readings(ds, lg["id"], per) + [per.get("note") or ""])
     in_manifest = {(ds, lg["id"]) for ds, i in manifest.items() for lg in i["loggers"]}
     for ds, loggers in locs.items():
         for lid in loggers:
@@ -242,19 +294,26 @@ def write_logger_register(manifest, path=LOGGER_REGISTER_CSV):
                 extra.append(f"{ds}/{lid}")
                 for per in loggers[lid]["periods"]:
                     rows.append([ds, lid, "(not in the dashboard data)", "", "",
-                                 per.get("from") or "", per.get("to") or "", per.get("code") or "",
-                                 per.get("status"), per.get("suggested") or "", per.get("note") or ""])
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(["dataset", "logger_id", "name", "make", "section", "period_from", "period_to",
-                    "location_code", "code_status", "suggested_code", "note"])
-        w.writerows(rows)
-    confirmed = sum(1 for r in rows if r[8] == "confirmed")
+                                 per.get("code") or "", per.get("status"),
+                                 per.get("suggested") or "", per.get("from") or "",
+                                 per.get("to") or "", "", "", 0, "no data on the website", "", "",
+                                 per.get("note") or ""])
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["dataset", "logger_id", "name", "make", "section",
+                "location_code", "code_status", "suggested_code", "position_from", "position_to",
+                "first_reading", "last_reading", "readings", "status", "days_missing",
+                "gaps_over_1_day", "note"])
+    w.writerows(rows)
+    text = buf.getvalue()
+    path.write_text(text, encoding="utf-8")
+    confirmed = sum(1 for r in rows if r[6] == "confirmed")
     print(f"  Saved logger register → {path} ({len(rows)} rows, {confirmed} with a confirmed code)")
     if missing:
         print(f"  NOTE: loggers with no entry in {LOGGER_LOCATIONS_FILE}: {', '.join(missing)}")
     if extra:
         print(f"  NOTE: in {LOGGER_LOCATIONS_FILE} but not in the dashboard data: {', '.join(extra)}")
+    return text
 
 
 # ── Season schemes ────────────────────────────────────────────────────────────
@@ -2043,6 +2102,7 @@ hr.divider { border: none; border-top: 1px solid #eee; margin: 2px 0; }
       <div class="section">
         <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;">Loggers<button class="sel-btn" id="reset-line-btn">Reset to default</button></div>
         <div id="logger-checkboxes"></div>
+        <button class="sel-btn" id="logger-register-btn" data-i18n="downloadLoggerList" style="margin-top:8px;" title="Every ARC logger: room name, logger ID, location code, first and last reading, gaps">Download logger list (CSV)</button>
       </div>
       <hr class="divider">
       <div class="section">
@@ -2253,6 +2313,8 @@ function historicData() {
 }
 const FETCH_TIMES = __FETCH_TIMES__;
 const DATA_FRESHNESS = __DATA_FRESHNESS__;
+// Logger register (one row per logger per position), written by build.py.
+const LOGGER_REGISTER_CSV = __LOGGER_REGISTER_CSV__;
 const LOGO_B64 = '__LOGO_B64__';
 const LOGO_ASPECT = __LOGO_ASPECT__;
 const CLIMATE_COLORS = {
@@ -2365,6 +2427,7 @@ const I18N = {
     downloadCsv: 'Export CSV',
     downloadXlsx: 'Export XLSX',
     resetDefault: 'Reset to default',
+    downloadLoggerList: 'Download logger list (CSV)',
     addFilter: '+ Add Filter',
     matchAll: 'Match ALL',
     matchAny: 'Match ANY',
@@ -2605,6 +2668,7 @@ const I18N = {
     downloadCsv: 'Hamisha CSV',
     downloadXlsx: 'Hamisha XLSX',
     resetDefault: 'Rejesha chaguo-msingi',
+    downloadLoggerList: 'Pakua orodha ya vipima (CSV)',
     addFilter: '+ Ongeza Chujio',
     matchAll: 'Lingana ZOTE',
     matchAny: 'Lingana YOYOTE',
@@ -5211,6 +5275,11 @@ function setupStaticListeners() {
   });
 
   document.getElementById('reset-line-btn').addEventListener('click', resetLineDefaults);
+  document.getElementById('logger-register-btn').addEventListener('click', () => {
+    const n = new Date(), p = v => String(v).padStart(2, '0');
+    triggerCsvDownload(LOGGER_REGISTER_CSV,
+      `ARC_logger_register_${n.getFullYear()}${p(n.getMonth() + 1)}${p(n.getDate())}.csv`);
+  });
   document.getElementById('reset-comfort-btn').addEventListener('click', resetComfortDefaults);
 
   // The default band is a Vellei model, which has no 90% variant, so the
@@ -10206,6 +10275,11 @@ def main():
         logo_b64 = ""
         logo_aspect = 3.0
 
+    # Logger manifest (for config.html) and logger register (CSV, also offered as a
+    # download on the page), built before the HTML so the page can carry the register.
+    manifest = generate_loggers_manifest(all_data)
+    register_csv = write_logger_register(manifest, datasets_dfs)
+
     json_str = json.dumps(all_data, separators=(',', ':'))
     fetch_times_str = json.dumps(fetch_times)
     data_freshness_str = json.dumps(data_freshness)
@@ -10219,6 +10293,7 @@ def main():
             .replace('__HISTORIC__', historic_str)
             .replace('__FETCH_TIMES__', fetch_times_str)
             .replace('__DATA_FRESHNESS__', data_freshness_str)
+            .replace('__LOGGER_REGISTER_CSV__', js_literal(register_csv))
             .replace('__CYCLE_PHASES__', cycle_phases_js)
             .replace('__LOGO_B64__', logo_b64)
             .replace('__LOGO_ASPECT__', str(logo_aspect)))
@@ -10229,11 +10304,9 @@ def main():
     print(f"File size: {size_kb:.0f} KB ({size_kb/1024:.1f} MB)")
 
     # Write loggers manifest for config.html
-    manifest = generate_loggers_manifest(all_data)
     loggers_path = DATA_FOLDER / "loggers.json"
     loggers_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"  Saved loggers manifest → {loggers_path}")
-    write_logger_register(manifest)
 
 
 if __name__ == '__main__':
